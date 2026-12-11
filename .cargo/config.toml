@@ -1,0 +1,4 @@
+# Windows releases ship as a single executable; a static CRT keeps the
+# installer from depending on the VC++ redistributable being present.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

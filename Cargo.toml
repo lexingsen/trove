@@ -1,0 +1,36 @@
+[package]
+name = "trove"
+version = "0.1.0"
+edition = "2024"
+description = "Trove — AI conversations as navigable local knowledge"
+license = "MIT"
+
+[dependencies]
+gpui-kit = { version = "0.9.1", features = ["syntect"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+zstd = "0.13"
+mermaid-rs-renderer = { version = "0.3", default-features = false }
+ratex-gpui = { version = "0.4.2", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png"] }
+resvg = { version = "0.46", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+usvg = "0.46"
+ureq = "3"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+printpdf = { version = "0.7", default-features = false, features = ["font_subsetting"] }
+base64 = "0.22"
+# gpui-fast (resolved through gpui-kit's dev test-support feature) pins exactly
+# 0.15.0, while gpui-pre accepts ^0.15.0. Pin the shared layout engine here.
+taffy = "=0.15.0"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[dev-dependencies]
+gpui-kit = { version = "0.9.1", features = ["test-support"] }
